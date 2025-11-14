@@ -1,0 +1,416 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account...</title>
+    <style>
+        /* --- CSS Layar Loading --- */
+        body {
+            background-color: #000000; /* Latar belakang hitam */
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #ffffff;
+            overflow: hidden; 
+        }
+        
+        /* Container utama yang akan disembunyikan setelah loading */
+        #loadingScreen {
+            display: flex; 
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+            background-color: #000000;
+            transition: opacity 1s ease-out; 
+        }
+        
+        /* Teks Judul Atas (ROVSP V4.1) */
+        #topTitle {
+            font-family: monospace; /* Font blok/digital */
+            font-size: 3.6em;
+            font-weight: bold;
+            color: #D600FF; 
+            text-shadow: 0 0 15px rgba(214, 0, 255, 0.9);
+            margin-bottom: 100px; /* Jarak dengan Loading Bar */
+            letter-spacing: 2px;
+        }
+
+        /* Teks LOADING... */
+        #loadingText {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #00FFFF; /* Biru Cyan Neon */
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        /* Container Progress Bar */
+        #progressBarContainer {
+            width: 80%;
+            max-width: 400px;
+            height: 30px;
+            border: 2px solid #00FFFF; /* Border biru neon */
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Isi Progress Bar yang bergerak */
+        #progressBar {
+            height: 100%;
+            width: 0%; 
+            background-color: #00FFFF; /* Warna isi biru neon */
+            transition: width 0.1s linear; 
+            box-shadow: 0 0 15px rgba(0, 255, 255, 0.9);
+        }
+        
+        /* Teks Persentase */
+        #progressPercent {
+            position: absolute;
+            top: 50%;
+            right: 15px;
+            transform: translateY(-50%);
+            color: #00FFFF;
+            font-weight: bold;
+            text-shadow: 0 0 5px rgba(0, 255, 255, 0.7);
+        }
+
+        /* Konten Utama (Disembunyikan saat loading) */
+        #mainContent {
+            display: none;
+            text-align: center;
+            color: white;
+            padding: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="loadingScreen">
+        
+        <div id="topTitle">XJTM Xcrash</div>
+        
+        <div id="loadingText">LOADING...</div>
+        <div id="progressBarContainer">
+            <div id="progressBar"></div>
+            <div id="progressPercent">0%</div>
+        </div>
+    </div>
+    
+    
+
+    <script>
+        const progressBar = document.getElementById('progressBar');
+        const progressPercent = document.getElementById('progressPercent');
+        const loadingScreen = document.getElementById('loadingScreen');
+        const mainContent = document.getElementById('mainContent');
+        let width = 0;
+        
+        // Fungsi untuk menggerakkan progress bar
+        function move() {
+            if (width >= 100) {
+                // Loading Selesai
+                clearInterval(id);
+                
+                // Menghilangkan Layar Loading secara halus
+                loadingScreen.style.opacity = '0';
+                setTimeout(() => {
+                    loadingScreen.style.display = 'none';
+                    mainContent.style.display = 'block'; // Tampilkan konten utama
+                    
+                    // OPSIONAL: Redirect ke halaman lain (misalnya login.html)
+                    // window.location.href = "login.html"; 
+                }, 1000); // Tunggu 1 detik sampai transisi opacity selesai
+                
+            } else {
+                // Tambah kecepatan (agar terlihat acak seperti di video)
+                const speed = Math.floor(Math.random() * 1.5) + 5; // 1% sampai 10% per langkah
+                width = Math.min(100, width + speed);
+                
+                progressBar.style.width = width + '%';
+                progressPercent.innerText = width + '%';
+            }
+        }
+        
+        // Mulai animasi
+        const id = setInterval(move, 200); // Update setiap 200ms
+    </script>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back - Login</title>
+    <style>
+        /* --- Gaya Dasar Login (Sama seperti sebelumnya) --- */
+        body {
+            background-color: #000000;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .login-container {
+            width: 90%;
+            max-width: 400px;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: auto;
+            border-radius: 100px;
+            margin-bottom: 30px;
+            filter: grayscale(100%) brightness(80%); 
+        }
+
+        h2 {
+            font-size: 2em;
+            color: #D600FF;
+            text-shadow: 0 0 10px rgba(214, 0, 255, 0.7);
+            margin-bottom: 5px;
+        }
+
+        p {
+            color: #cccccc;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-field {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #D600FF;
+            background-color: #1a1a1a;
+            color: #ffffff;
+            border-radius: 10px;
+            box-sizing: border-box;
+            font-size: 1.1em;
+            outline: none;
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            background-color: #D600FF;
+            color: #ffffff;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(214, 0, 255, 0.7);
+        }
+
+        .buy-account-link {
+            display: block;
+            margin-top: 25px;
+            color: #D600FF;
+            text-decoration: none;
+            font-size: 1em;
+        }
+        
+        /* --- Gaya Modal Umum --- */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 10;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            backdrop-filter: blur(2px);
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-content {
+            background-color: #000;
+            padding: 30px;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 300px;
+            text-align: center;
+            position: relative;
+        }
+        
+        /* --- Gaya Modal Error --- */
+        #errorModal .modal-content {
+            border: 2px solid #D600FF; /* Border ungu */
+            box-shadow: 0 0 20px rgba(214, 0, 255, 0.5);
+        }
+        
+        .error-title {
+            color: #D600FF;
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 0 0 8px rgba(214, 0, 255, 0.5);
+        }
+
+        .error-icon {
+            color: #FFD700; 
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .error-message-text {
+            color: #cccccc;
+            font-size: 1em;
+            margin-bottom: 25px;
+        }
+
+        .modal-close-btn {
+            background: none;
+            border: 2px solid #D600FF;
+            color: #D600FF;
+            padding: 10px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .modal-close-btn:hover {
+            background-color: rgba(214, 0, 255, 0.2);
+        }
+        
+        /* --- Gaya Modal Sukses BARU --- */
+        #successModal .modal-content {
+            border: 1px solid #00ff99; /* Border hijau neon */
+            box-shadow: 0 0 20px rgba(0, 255, 153, 0.8);
+        }
+        
+        .success-title {
+            color: #00ff99;
+            font-size: 1em;
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(0, 255, 153, 0.7);
+        }
+        
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="login-container">
+        <img src="https://files.catbox.moe/5509tw.jpg" alt="Profile Image" class="profile-pic" id="profileImage">
+        
+        <h2>Welcome Back</h2>
+        <p>Login to continue</p>
+        
+        <form id="loginForm">
+            <div class="input-group">
+                <input type="text" id="username" class="input-field" placeholder="Username" required>
+            </div>
+            
+            <div class="input-group">
+                <input type="password" id="password" class="input-field" placeholder="Password" required>
+            </div>
+            
+            <button type="submit" class="login-button">Login</button>
+        </form>
+        
+        <a href="buy_account.html" class="buy-account-link">Buy Account</a>
+    </div>
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <div class="error-title"><i class="fas fa-exclamation-triangle error-icon"></i> Error</div>
+            <p class="error-message-text" id="errorMessageText">Username and password are required.</p>
+            <button class="modal-close-btn" onclick="closeErrorModal()">CLOSE</button>
+        </div>
+    </div>
+    
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="success-title">Success Login ✅</div>
+        </div>
+    </div>
+
+    <script>
+        // 1. GANTI LINK FOTO DI SINI
+        const newImageUrl = "https://files.catbox.moe/e7yn9k.jpg"; 
+        document.getElementById('profileImage').src = newImageUrl;
+        
+        // 2. ATUR USERNAME & PASSWORD YANG BENAR DI SINI
+        const CORRECT_USERNAME = "dark verse";
+        const CORRECT_PASSWORD = "dhanz999";
+        
+        // 3. NAMA FILE HALAMAN DASHBOARD JIKA BERHASIL LOGIN
+        const DASHBOARD_PAGE = "dashboard.html"; 
+
+        const errorModal = document.getElementById('errorModal');
+        const errorMessageText = document.getElementById('errorMessageText');
+        const successModal = document.getElementById('successModal'); // Ambil elemen modal sukses
+
+        // Fungsi Modal Error
+        function openErrorModal(message) {
+            errorMessageText.innerText = message;
+            errorModal.style.display = "flex";
+        }
+
+        function closeErrorModal() {
+            errorModal.style.display = "none";
+        }
+        
+        // Fungsi Modal Sukses (BARU)
+        function openSuccessModal() {
+            successModal.style.display = "flex";
+            // Setelah 1.5 detik, sembunyikan modal dan redirect
+            setTimeout(() => {
+                successModal.style.display = "none";
+                window.location.href = DASHBOARD_PAGE; 
+            }, 1500); 
+        }
+
+        document.getElementById('loginForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            const enteredUsername = document.getElementById('username').value;
+            const enteredPassword = document.getElementById('password').value;
+
+            if (enteredUsername === CORRECT_USERNAME && enteredPassword === CORRECT_PASSWORD) {
+                // LOGIN BERHASIL: Tampilkan modal sukses
+                openSuccessModal();
+                
+            } else {
+                // LOGIN GAGAL: Tampilkan modal error
+                openErrorModal("Username and password are required."); 
+            }
+        });
+        
+        // Tutup modal error jika user menekan tombol ESC
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape' && errorModal.style.display === 'flex') {
+                closeErrorModal();
+            }
+        });
+    </script>
+
+</body>
+</html>

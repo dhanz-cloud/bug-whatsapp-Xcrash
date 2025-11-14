@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buy Account</title>
+    <style>
+        /* CSS Umum dan Neon */
+        body {
+            background-color: #000000;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 0;
+            margin: 0;
+            color: #ffffff;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 400px;
+        }
+
+        /* Kartu Harga */
+        .price-card {
+            background-color: #1a1a1a;
+            border: 2px solid #D600FF;
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 0 15px rgba(214, 0, 255, 0.4);
+            text-align: left;
+        }
+
+        .card-title {
+            font-size: 1.5em;
+            color: #D600FF;
+            margin-bottom: 10px;
+            text-shadow: 0 0 5px rgba(214, 0, 255, 0.5);
+        }
+
+        .card-price {
+            font-size: 1.1em;
+            line-height: 1.5;
+            color: #cccccc;
+        }
+
+        .buy-btn {
+            float: right;
+            padding: 10px 25px;
+            border: none;
+            background-color: #D600FF;
+            color: #ffffff;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 10px rgba(214, 0, 255, 0.7);
+        }
+        
+        .clearfix::after {
+            content: "";
+            clear: both;
+            display: table;
+        }
+
+        /* Modal Pop-up */
+        .modal {
+            display: none; 
+            position: fixed;
+            z-index: 10; /* Lebih tinggi dari elemen lain */
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(3px);
+        }
+
+        .modal-content {
+            background-color: #1a1a1a;
+            margin: 15% auto;
+            padding: 20px;
+            border: 2px solid #D600FF;
+            width: 80%;
+            max-width: 300px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 20px rgba(214, 0, 255, 0.8);
+        }
+        
+        .modal-content h3 {
+            color: #D600FF;
+            text-shadow: 0 0 5px rgba(214, 0, 255, 0.5);
+            margin-bottom: 20px;
+        }
+
+        .contact-link {
+            display: block;
+            margin: 15px 0;
+            padding: 10px;
+            border: 1px solid #D600FF;
+            color: #ffffff;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        
+        .contact-link i {
+            margin-right: 5px;
+        }
+
+        .contact-link:hover {
+            background-color: rgba(214, 0, 255, 0.2);
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            color: #cccccc;
+            margin-top: 20px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        
+        <div class="price-card clearfix">
+            <span class="card-title">Member Account</span>
+            <p class="card-price">35K IDR / Month</p>
+            <p class="card-price">100K IDR / Permanent</p>
+            <button class="buy-btn" onclick="openModal('Member')">BUY</button>
+        </div>
+
+        <div class="price-card clearfix">
+            <span class="card-title">Reseller Account</span>
+            <p class="card-price">40K IDR / Month</p>
+            <p class="card-price">140K IDR / Permanent</p>
+            <button class="buy-btn" onclick="openModal('Reseller')">BUY</button>
+        </div>
+
+        <div class="price-card clearfix">
+            <span class="card-title">VIP Account</span>
+            <p class="card-price">60K IDR / Month</p>
+            <p class="card-price">200K IDR / Permanent</p>
+            <button class="buy-btn" onclick="openModal('VIP')">BUY</button>
+        </div>
+        
+    </div>
+    
+    <div id="buyModal" class="modal">
+        <div class="modal-content">
+            <h3 id="modalTitle">Buy [Account Type] Account</h3> 
+            <p style="color: #cccccc; font-size: 0.9em; margin-bottom: 20px;">Choose a contact method to continue your purchase:</p>
+            
+            <a href="https://t.me/dhanzmodeheck" target="_blank" class="contact-link"><i class="fab fa-telegram-plane"></i> Telegram</a>
+            <a href="URL_WHATSAPP_ANDA" target="_blank" class="contact-link"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+            
+            <button class="close-btn" onclick="closeModal()">CLOSE</button>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi untuk membuka modal dan mengganti judul
+        function openModal(accountType) {
+            document.getElementById('modalTitle').innerText = 'Buy ' + accountType + ' Account';
+            document.getElementById('buyModal').style.display = "block";
+        }
+
+        function closeModal() {
+            document.getElementById('buyModal').style.display = "none";
+        }
+        
+        // Tutup modal jika user mengklik di luar area modal
+        window.onclick = function(event) {
+            const modal = document.getElementById('buyModal');
+            if (event.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+
+</body>
+</html>
